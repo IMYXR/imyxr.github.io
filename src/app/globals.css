@@ -615,6 +615,217 @@ body {
   outline-offset: 2px;
 }
 
+/* News timeline -------------------------------------------------------------------
+   The news of the home page (News.tsx): dates on the left, a rail of dots, the messages on
+   the right. On a phone the rail moves to the left edge and each date sits above its message.
+
+   .news-timeline            the list
+   .news-timeline__item      one item; --latest is the newest, at the top
+   .news-timeline__date      its date, with the "Latest" tag
+   .news-timeline__rail      the stretch of rail beside it: its dot, and the line that runs
+                             on to the next dot
+   .news-timeline__body      the message
+   .news-timeline__quote     a title quoted in the message
+   .news-timeline__tag       "Latest" */
+.news-timeline {
+  /* Height of a line of text: the dates and the messages share it, and each dot is centred
+     on the first line of its item. */
+  --news-line: 1.375rem;
+  --news-gap: 1.125rem;
+  --news-rail: var(--neutral-200);
+  /* The accent, dark enough for small text and for a dot on a light page. */
+  --news-ink: #8a6420;
+  --news-dot: var(--accent-dark);
+}
+
+.dark .news-timeline {
+  --news-ink: var(--accent);
+  --news-dot: var(--accent);
+}
+
+.news-timeline__item {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  padding-bottom: var(--news-gap);
+}
+
+.news-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.news-timeline__rail {
+  --news-rail-x: 0.3125rem; /* where the rail runs, from the left of its column */
+  position: relative;
+  grid-area: 1 / 1 / span 2 / auto;
+}
+
+.news-timeline__date {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: var(--news-line);
+}
+
+.news-timeline__body {
+  grid-area: 2 / 2;
+  min-width: 0;
+  line-height: var(--news-line);
+  text-wrap: pretty; /* no last line of a single word, where the browser can avoid it */
+}
+
+/* The line: from the middle of this dot, across the space between items, to the middle of
+   the next dot. */
+.news-timeline__rail::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--news-line) / 2);
+  bottom: calc(-1 * (var(--news-gap) + var(--news-line) / 2));
+  left: calc(var(--news-rail-x) - 0.5px);
+  width: 1px;
+  background: var(--news-rail);
+}
+
+/* Under the oldest item there is no next dot: the line fades out, as into what came before. */
+.news-timeline__item:last-child .news-timeline__rail::before {
+  bottom: 0;
+  background: linear-gradient(var(--news-rail), transparent);
+}
+
+/* The dot: a ring, the colour of the page inside so that the line stops at it. */
+.news-timeline__rail::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--news-line) / 2);
+  left: var(--news-rail-x);
+  width: 0.5625rem;
+  height: 0.5625rem;
+  translate: -50% -50%;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 9999px;
+  background: var(--background);
+  transition: border-color 200ms ease;
+}
+
+.news-timeline__item:hover .news-timeline__rail::after {
+  border-color: var(--accent);
+}
+
+/* Darker than the words around it, at the same weight: enough to find the titles by when
+   running down the list, without every row looking emphasised. */
+.news-timeline__quote {
+  color: var(--primary);
+}
+
+/* The newest item: a solid dot of the accent with a halo, the line leaving it in the accent
+   before it settles into grey, the date and message in full ink, and behind the message a
+   wash of the accent that fades out to the right.
+
+   The page already has one block of the accent, the notice, which is meant to be the thing
+   that stands out most. So this is a tint with no edge and not a second card. */
+.news-timeline__item--latest .news-timeline__rail::after {
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 0;
+  background: var(--news-dot);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.news-timeline__item--latest .news-timeline__rail::before {
+  background: linear-gradient(var(--news-dot), var(--news-rail) 85%);
+}
+
+/* When it is also the only item, its line is the one that fades out. */
+.news-timeline__item--latest:last-child .news-timeline__rail::before {
+  background: linear-gradient(var(--news-dot), transparent);
+}
+
+.news-timeline__item--latest .news-timeline__date time {
+  font-weight: 600;
+  color: var(--news-ink);
+}
+
+.news-timeline__item--latest .news-timeline__body {
+  color: var(--primary);
+}
+
+.news-timeline__item--latest .news-timeline__quote {
+  font-weight: 600;
+}
+
+/* The wash: a layer of the item's own grid, laid behind the date and the message. It
+   reaches a little past them on every side (the negative margin), so that the text stays
+   in line with the items below. */
+.news-timeline__item--latest::before {
+  content: '';
+  grid-area: 1 / 2 / span 2 / auto;
+  margin: -0.5rem -0.625rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    color-mix(in srgb, var(--accent) 9%, transparent) 65%,
+    transparent);
+}
+
+.news-timeline__tag {
+  padding: 0 0.4375rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--news-ink);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  .news-timeline__item {
+    grid-template-columns: 4.75rem 2.75rem minmax(0, 1fr);
+  }
+
+  .news-timeline__date {
+    grid-area: 1 / 1;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
+  }
+
+  .news-timeline__rail {
+    --news-rail-x: 50%;
+    grid-area: 1 / 2;
+  }
+
+  /* Set flush with both edges of the column, so that the messages form one block down the
+     page. Only where the column is wide: on a phone a line holds five or six words, and
+     spreading them out to the edge opens gaps as wide as the words. The lines are filled
+     as full as they go (no "pretty"), which leaves the least space to spread. */
+  .news-timeline__body {
+    grid-area: 1 / 3;
+    text-align: justify;
+    text-wrap: wrap;
+  }
+
+  /* The date is out in its own column here: the wash lies behind the message alone. */
+  .news-timeline__item--latest::before {
+    grid-area: 1 / 3;
+  }
+
+  /* One grid for the whole list, so that the column of dates is as wide as the widest
+     date. A browser without subgrid keeps the fixed width above. */
+  @supports (grid-template-columns: subgrid) {
+    .news-timeline {
+      display: grid;
+      grid-template-columns: max-content 2.75rem minmax(0, 1fr);
+    }
+
+    .news-timeline__item {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+  }
+}
+
 /* Venue logos -----------------------------------------------------------------
    The logos that stand in for a venue's name on a publication, set straight on the page
    with no backing. */

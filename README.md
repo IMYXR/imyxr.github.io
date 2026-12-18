@@ -14,7 +14,7 @@ Everything you normally change lives in `content/`. No code changes are needed.
 | Intro paragraph on the home page | `content/bio.md` |
 | Research interests, "Attending" list, order of home page sections | `content/about.toml` |
 | The highlighted notice on the home page (the gold card: its wording, topics and buttons) | the section with `type = "notice"` in `content/about.toml`; delete that block to take the notice down |
-| News | `content/news.toml` |
+| News (the timeline on the home page) | `content/news.toml`, newest first: the first item is the one highlighted as "Latest". Write dates as `"2026-07"` or `"2026-07-15"`; they are shown as "Jul 2026" and "Jul 15, 2026". A paper's title in curly quotes (“…”) is set a little darker than the rest of the message |
 | Publications | `content/publications.bib` |
 | The "Resume" page (education, experience, skills, awards) | `content/resume.toml` |
 

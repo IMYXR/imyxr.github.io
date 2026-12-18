@@ -31,6 +31,7 @@ export interface LocaleMessages {
   home: {
     about: string;
     news: string;
+    latest: string;
     selectedPublications: string;
     viewAll: string;
   };
@@ -94,6 +95,7 @@ const en: LocaleMessages = {
   home: {
     about: 'About',
     news: 'News',
+    latest: 'Latest',
     selectedPublications: 'Selected Publications',
     viewAll: 'View All',
   },
@@ -157,6 +159,7 @@ const zh: LocaleMessages = {
   home: {
     about: '关于我',
     news: '动态',
+    latest: '最新',
     selectedPublications: '精选论文',
     viewAll: '查看全部',
   },
