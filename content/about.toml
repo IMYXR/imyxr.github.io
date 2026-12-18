@@ -11,6 +11,10 @@ research_interests = [
 
 # Conferences listed in the sidebar card. Delete all entries to hide the card.
 [[profile.attending]]
+title = "CHI 2027"
+details = "Pittsburgh, PA · May 10-14"
+
+[[profile.attending]]
 title = "ISMAR 2026"
 details = "Bari, Italy · Oct 5-10"   
 
